@@ -1,0 +1,163 @@
+type Query {
+  user(id: ID!): User
+  users(first: Int, after: String): UserConnection!
+  viewer: Viewer!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): CreateUserPayload!
+  updateUser(input: UpdateUserInput!): UpdateUserPayload!
+  deleteUser(id: ID!): DeleteUserPayload!
+}
+
+type Viewer {
+  id: ID!
+  user: User!
+  notifications(first: Int, after: String): NotificationConnection!
+}
+
+union User = BaseUser | AdminUser | GuestUser
+
+type BaseUser implements Node {
+  id: ID!
+  name: String!
+  email: String!
+  age: Int
+  createdAt: String!
+}
+
+type AdminUser implements Node {
+  id: ID!
+  name: String!
+  email: String!
+  age: Int
+  role: Role!
+  permissions: [String!]!
+  department: String!
+  createdAt: String!
+}
+
+type GuestUser implements Node {
+  id: ID!
+  name: String!
+  expiresAt: String!
+  createdAt: String!
+}
+
+type Post implements Node {
+  id: ID!
+  title: String!
+  body: String!
+  author: BaseUser!
+  comments(first: Int, after: String): CommentConnection!
+  tags: [String!]!
+  status: PostStatus!
+  createdAt: String!
+  updatedAt: String
+}
+
+type Comment implements Node {
+  id: ID!
+  body: String!
+  author: BaseUser!
+  post: Post!
+  createdAt: String!
+}
+
+interface Node {
+  id: ID!
+}
+
+enum Role {
+  ADMIN
+  USER
+  MODERATOR
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+type UserConnection {
+  edges: [UserEdge!]!
+  pageInfo: PageInfo!
+}
+
+type UserEdge {
+  node: User!
+  cursor: String!
+}
+
+type PostConnection {
+  edges: [PostEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PostEdge {
+  node: Post!
+  cursor: String!
+}
+
+type CommentConnection {
+  edges: [CommentEdge!]!
+  pageInfo: PageInfo!
+}
+
+type CommentEdge {
+  node: Comment!
+  cursor: String!
+}
+
+type NotificationConnection {
+  edges: [NotificationEdge!]!
+  pageInfo: PageInfo!
+}
+
+type NotificationEdge {
+  node: Notification!
+  cursor: String!
+}
+
+type Notification implements Node {
+  id: ID!
+  message: String!
+  read: Boolean!
+  createdAt: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  age: Int
+  role: Role!
+}
+
+input UpdateUserInput {
+  id: ID!
+  name: String
+  email: String
+  age: Int
+  role: Role
+}
+
+type CreateUserPayload {
+  user: User!
+}
+
+type UpdateUserPayload {
+  user: User!
+}
+
+type DeleteUserPayload {
+  deletedId: ID!
+  success: Boolean!
+}

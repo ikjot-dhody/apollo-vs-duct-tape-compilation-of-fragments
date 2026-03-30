@@ -1,0 +1,25 @@
+{
+  "name": "duct-tape-compiler-test",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "compile": "duct-tape-compiler --schema ../schema.graphql --src src"
+  },
+  "devDependencies": {
+    "@graphitation/apollo-react-relay-duct-tape-compiler": "^1.9.5",
+    "@graphitation/supermassive": "^3.15.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  },
+  "dependencies": {
+    "@graphitation/graphql-js-tag": "^0.11.0",
+    "graphql": "^15.10.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}
